@@ -102,7 +102,7 @@ onBeforeUnmount(stopScene)
                         class="flex min-h-60 flex-col rounded-lg border-2 border-paper/20 p-5"
                         data-rise
                     >
-                        <h3 class="font-didone text-3xl leading-none uppercase">
+                        <h3 class="font-didone text-3xl leading-none uppercase lg:text-2xl xl:text-3xl">
                             {{ role.name }}
                         </h3>
                         <p class="mt-4 leading-snug">

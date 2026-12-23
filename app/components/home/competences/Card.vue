@@ -24,7 +24,7 @@ const proofCount = computed(() => `${proofs.value.length} ${proofs.value.length 
             ></span>
             <span class="card-text relative text-paper">
                 <span
-                    class="text-title block uppercase"
+                    class="text-title block uppercase lg:text-[min(var(--text-title),3.5vw)]"
                     :class="competence.isTrack ? 'font-grotesk' : 'font-didone'"
                 >{{ competence.verb }}</span>
                 <span class="mt-3 block max-w-[26ch] text-lg leading-snug">{{ competence.promise }}</span>

@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import type { ICompetence } from '~/types/content'
 
-defineProps<{
+// Largeur moyenne d'une lettre dans chaque police, en em, avec une petite marge
+const DIDONE_LETTER_WIDTH = 0.66
+const GROTESK_LETTER_WIDTH = 0.71
+
+const props = defineProps<{
     competence: ICompetence
 }>()
+
+const nameWidth = computed(() => props.competence.verb.length * (props.competence.isTrack ? GROTESK_LETTER_WIDTH : DIDONE_LETTER_WIDTH))
 </script>
 
 <template>
@@ -13,7 +19,7 @@ defineProps<{
         data-print="plain"
     >
         <SharedTopoLines class="text-accent opacity-10" />
-        <div class="wrap relative pt-32 pb-14 lg:pt-44 lg:pb-20">
+        <div class="wrap @container relative pt-32 pb-14 lg:pt-44 lg:pb-20">
             <NuxtLink
                 class="link-underline text-mist"
                 :to="{ hash: COMPETENCES_ANCHOR, name: AppRouteEnum.HOME }"
@@ -22,8 +28,9 @@ defineProps<{
                 <span>Toutes les compétences</span>
             </NuxtLink>
             <h1
-                class="text-giant -ml-[0.04em] pt-6 pb-2 break-words uppercase"
+                class="competence-name text-giant -ml-[0.04em] pt-6 pb-2 uppercase"
                 :class="competence.isTrack ? 'font-grotesk' : 'font-didone'"
+                :style="{ '--name-width': nameWidth }"
                 data-reveal
             >
                 {{ competence.verb }}
@@ -47,3 +54,10 @@ defineProps<{
         </div>
     </section>
 </template>
+
+<style scoped>
+/* Le nom rétrécit au besoin, pour tenir sur une seule ligne quelle que soit la largeur de l'écran */
+.competence-name {
+    font-size: min(var(--text-giant), 100cqi / var(--name-width));
+}
+</style>

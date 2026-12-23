@@ -25,7 +25,7 @@
     --text-lead--line-height: 1.45;
     --text-title: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
     --text-title--line-height: 1;
-    --text-display: clamp(2.5rem, 1.2rem + 5.2vw, 6.75rem);
+    --text-display: clamp(min(2.5rem, 11.8vw), 1.2rem + 5.2vw, 6.75rem);
     --text-display--line-height: 0.94;
     --text-giant: clamp(3.4rem, 0.5rem + 13vw, 15rem);
     --text-giant--line-height: 0.84;

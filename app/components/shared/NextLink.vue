@@ -20,7 +20,7 @@ defineProps<{
             data-cy="NextLink-link"
         >
             <span class="block text-lg font-semibold">{{ label }}</span>
-            <span class="font-grotesk mt-3 flex items-center justify-between gap-6 text-[clamp(1.9rem,1rem+4.6vw,6rem)] leading-[0.96] uppercase">
+            <span class="font-grotesk mt-3 flex items-center justify-between gap-6 text-[min(1rem+4.6vw,8.3vw,6rem)] leading-[0.96] uppercase">
                 <span class="max-w-[20ch] min-w-0">{{ title }}</span>
                 <svg
                     class="w-[clamp(3rem,9vw,9rem)] shrink-0 transition-transform duration-700 ease-swift group-hover:translate-x-3"
