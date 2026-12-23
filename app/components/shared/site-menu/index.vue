@@ -8,7 +8,6 @@ import { SITE } from '~/data/site'
 
 const PICTURES = [portraitImage, ferticommImage, fertimobileImage, snakeImage]
 
-const { baseURL } = useRuntimeConfig().app
 const { closeMenu, isMenuOpen } = useMenu()
 
 const secondaryLinks = [
@@ -90,12 +89,10 @@ const secondaryLinks = [
                         rel="noopener"
                         data-cy="SiteMenu-github-link"
                     ><span>GitHub</span></a>
-                    <a
+                    <SharedResumeLink
                         class="link-underline py-2"
-                        :href="baseURL + SITE.resumeFile"
-                        download
                         data-cy="SiteMenu-resume-link"
-                    ><span>Mon CV</span></a>
+                    />
                 </p>
             </div>
         </div>

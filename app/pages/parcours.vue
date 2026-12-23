@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { CAREER_STEPS, SITE } from '~/data/site'
+import { CAREER_STEPS } from '~/data/site'
 import { TOOL_GROUPS } from '~/data/tools'
 
 const TITLE = 'Mon parcours'
 const DESCRIPTION = 'Du bac NSI au BUT 3 Informatique, en alternance chez Cooperl : formation, étapes et outils.'
-
-const { baseURL } = useRuntimeConfig().app
 
 const pageRef = useTemplateRef('page-ref')
 
@@ -44,12 +42,10 @@ onBeforeUnmount(stopScene)
                         <p class="text-lead max-w-[42ch] text-mist">
                             Ensuite, j’aimerais intégrer une école d’ingénieurs.
                         </p>
-                        <a
+                        <SharedResumeLink
                             class="button"
-                            :href="baseURL + SITE.resumeFile"
-                            download
                             data-cy="CareerPage-resume-link"
-                        ><span>Mon CV</span></a>
+                        />
                     </div>
                 </div>
             </div>

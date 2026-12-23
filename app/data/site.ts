@@ -6,7 +6,8 @@ export const SITE = {
     firstName: 'Thélio',
     githubUrl: 'https://github.com/Tibus29',
     lastName: 'Bleuzen',
-    resumeFile: 'Lettre_motivation_BLEUZEN_Thelio.docx'
+    // Nom du CV placé dans public ; tant qu'il manque, « Mon CV » affiche une notification
+    resumeFile: undefined as string | undefined
 } as const
 
 export const CAREER_STEPS: ICareerStep[] = [

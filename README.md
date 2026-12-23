@@ -28,7 +28,7 @@ Tous les textes sont dans `app/data`, sans toucher aux composants.
 | `methods.ts` | La page « À la main, avec l'IA » |
 | `site.ts` | Contact, CV et étapes du parcours |
 
-Le CV est le fichier placé dans `public`. Pour le remplacer, déposer le nouveau fichier et mettre à jour `resumeFile` dans `site.ts`.
+Le CV est indisponible pour le moment : « Mon CV » affiche une notification. Pour le proposer, déposer le fichier dans `public` et indiquer son nom dans `resumeFile`, dans `site.ts` : le téléchargement revient tout seul.
 
 La couleur d'accent est définie par `--color-accent` dans `app/assets/css/main.css`, et par `SCENE_COLORS` dans `app/components/home/hero/index.vue` pour l'effet du portrait.
 

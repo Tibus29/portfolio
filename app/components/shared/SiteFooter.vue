@@ -2,7 +2,6 @@
 import { COMPETENCES } from '~/data/competences'
 import { SITE } from '~/data/site'
 
-const { baseURL } = useRuntimeConfig().app
 const { handleCopyEmail, isCopied } = useEmailCopy()
 const { handleToggleMotion, isReduced } = useMotion()
 </script>
@@ -89,12 +88,10 @@ const { handleToggleMotion, isReduced } = useMotion()
                                 </NuxtLink>
                             </li>
                             <li>
-                                <a
+                                <SharedResumeLink
                                     class="link-underline inline-block py-1"
-                                    :href="baseURL + SITE.resumeFile"
-                                    download
                                     data-cy="SiteFooter-resume-link"
-                                ><span>Mon CV</span></a>
+                                />
                             </li>
                             <li>
                                 <a

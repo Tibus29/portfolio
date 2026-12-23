@@ -57,8 +57,19 @@ test('une adresse inconnue affiche la page 404', async ({ page }) => {
     await expect(page.locator('[data-cy="ErrorPage-home-button"]')).toBeVisible()
 })
 
-test('le CV se télécharge', async ({ request }) => {
-    expect((await request.get('Lettre_motivation_BLEUZEN_Thelio.docx')).status()).toBe(200)
+test('« Mon CV » annonce qu’il est indisponible, sans rien télécharger', async ({ page }) => {
+    const notification = page.locator('[data-cy="Notification-message"]')
+    const downloads: string[] = []
+    page.on('download', (download) => downloads.push(download.suggestedFilename()))
+
+    for (const button of ['CareerPage-resume-link', 'SiteFooter-resume-link', 'SiteMenu-resume-link']) {
+        await page.goto('parcours/')
+        await expect(notification).toBeEmpty()
+        if (button.startsWith('SiteMenu')) await page.locator('[data-cy="SiteHeader-menu-button"]').click()
+        await page.locator(`[data-cy="${button}"]`).click()
+        await expect(notification).toHaveText('Indisponible pour le moment')
+    }
+    expect(downloads).toEqual([])
 })
 
 test.describe('sans JavaScript', () => {

@@ -57,5 +57,6 @@ onBeforeUnmount(() => {
             </main>
             <SharedSiteFooter />
         </div>
+        <SharedNotification />
     </div>
 </template>
