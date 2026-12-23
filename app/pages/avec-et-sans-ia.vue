@@ -149,18 +149,6 @@ onBeforeUnmount(stopScene)
                         </p>
                     </li>
                 </ul>
-                <div
-                    class="mt-16 grid gap-8 rounded-lg bg-night p-6 text-paper lg:grid-cols-[1fr_1.6fr] lg:p-12"
-                    data-print="plain"
-                    data-rise
-                >
-                    <h2 class="font-didone text-title uppercase">
-                        Et ce site ?
-                    </h2>
-                    <p class="text-lead max-w-[54ch]">
-                        Ce portfolio a été développé avec l’aide d’un assistant IA, Claude, à partir de mes projets et de mon historique Git. Il n’illustre donc aucune compétence ici : ce sont mes projets qui parlent.
-                    </p>
-                </div>
             </div>
         </section>
     </div>
