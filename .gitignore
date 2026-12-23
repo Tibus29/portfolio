@@ -1,0 +1,20 @@
+# Dépendances et fichiers générés
+node_modules
+.nuxt
+.output
+dist
+.data
+*.log
+
+# Tests
+test-results
+playwright-report
+
+# Notes personnelles, jamais publiées
+notes
+
+.env
+.DS_Store
+
+# Réglages locaux de l’éditeur
+.claude
