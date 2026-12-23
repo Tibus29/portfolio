@@ -72,6 +72,13 @@ test('« Mon CV » annonce qu’il est indisponible, sans rien télécharger', a
     expect(downloads).toEqual([])
 })
 
+test('les liens qui quittent le site s’ouvrent dans un nouvel onglet', async ({ page }) => {
+    await page.goto('')
+    const links = await page.locator('a[href^="http"]').all()
+    expect(links.length).toBeGreaterThan(0)
+    for (const link of links) await expect(link).toHaveAttribute('target', '_blank')
+})
+
 test.describe('sans JavaScript', () => {
     test.use({ javaScriptEnabled: false })
 

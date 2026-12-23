@@ -98,8 +98,9 @@ const { handleToggleMotion, isReduced } = useMotion()
                                     class="link-underline inline-block py-1"
                                     :href="SITE.githubUrl"
                                     rel="noopener"
+                                    target="_blank"
                                     data-cy="SiteFooter-github-link"
-                                ><span>GitHub</span></a>
+                                ><span>GitHub</span><span class="sr-only">, nouvel onglet</span></a>
                             </li>
                         </ul>
                         <div class="flex flex-col items-start justify-between gap-6 sm:items-end sm:text-right">

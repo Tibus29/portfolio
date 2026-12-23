@@ -40,7 +40,8 @@ const proofs = computed(() => getProofsOfProject(props.project.key))
                 class="link-underline inline-flex min-h-9 items-center px-1 text-[0.9375rem] font-semibold"
                 :href="project.url"
                 rel="noopener"
-                :aria-label="`Ouvrir ${project.name}`"
+                target="_blank"
+                :aria-label="`Ouvrir ${project.name}, nouvel onglet`"
                 :data-cy="`HomeProjectsRow-external-link-${project.key}`"
             ><span>Ouvrir</span></a>
         </div>

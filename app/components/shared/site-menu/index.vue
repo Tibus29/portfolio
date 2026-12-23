@@ -87,8 +87,9 @@ const secondaryLinks = [
                         class="link-underline py-2"
                         :href="SITE.githubUrl"
                         rel="noopener"
+                        target="_blank"
                         data-cy="SiteMenu-github-link"
-                    ><span>GitHub</span></a>
+                    ><span>GitHub</span><span class="sr-only">, nouvel onglet</span></a>
                     <SharedResumeLink
                         class="link-underline py-2"
                         data-cy="SiteMenu-resume-link"
