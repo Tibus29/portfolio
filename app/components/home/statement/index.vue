@@ -17,7 +17,7 @@ onBeforeUnmount(stopScene)
     >
         <SharedTopoLines class="text-accent opacity-10" />
         <div class="wrap section-space relative text-center">
-            <SharedSignature class="mx-auto mb-8 hidden w-56 text-accent calm:block" />
+            <SharedSignature class="mx-auto mb-8 hidden w-80 stroke-4 text-accent calm:block" />
             <p
                 class="text-display mx-auto max-w-[19ch] uppercase"
                 data-reveal

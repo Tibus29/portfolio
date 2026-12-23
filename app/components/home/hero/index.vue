@@ -7,14 +7,8 @@ import { SITE } from '~/data/site'
 
 const SCENE_COLORS = { accent: '#3fe0ff', ink: '#1b2a2f', paper: '#f4f4ed', window: '#939997' }
 const DARK_FROM_PROGRESS = 0.26
-// Ordre d'écriture : barre du T, prénom d'un seul geste, accent, point, puis soulignement
-const SIGNATURE_STROKES = [
-    { duration: 0.05, start: 0.46 },
-    { duration: 0.27, start: 0.51 },
-    { duration: 0.02, start: 0.79 },
-    { duration: 0.01, start: 0.82 },
-    { duration: 0.1, start: 0.84 }
-]
+const SIGNATURE_START = 0.46
+const SIGNATURE_DURATION = 0.48
 
 const { isReduced } = useMotion()
 const { updateHeader } = useHeader()
@@ -97,13 +91,15 @@ const { startScene, stopScene } = useScene(trackRef, ({ gsap }, root) => {
         .fromTo('.hero-marquee', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.14 }, 0.16)
         .fromTo('.hero-line-top', { xPercent: 2 }, { duration: 1, xPercent: -34 }, 0)
         .fromTo('.hero-line-bottom', { xPercent: -36 }, { duration: 1, xPercent: 0 }, 0)
-        .fromTo('.hero-signature', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0.46)
+        .fromTo('.hero-signature', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, SIGNATURE_START)
         .to({}, { duration: 0.05 }, 0.95)
 
-    SIGNATURE_STROKES.forEach(({ duration, start }, index) => {
-        const stroke = root.querySelectorAll('.hero-signature path')[index]
-        if (stroke) timeline.from(stroke, { drawSVG: '0%', duration }, start)
+    // Chaque geste dure en proportion de sa longueur : le stylo garde la même vitesse du T au point du i
+    const writing = gsap.timeline({ defaults: { ease: 'none' } })
+    root.querySelectorAll<SVGPathElement>('.hero-signature mask path').forEach((gesture) => {
+        writing.fromTo(gesture, { drawSVG: '0%' }, { drawSVG: '100%', duration: gesture.getTotalLength() })
     })
+    timeline.add(writing.duration(SIGNATURE_DURATION), SIGNATURE_START)
 })
 
 watch(isReduced, startRelief)
@@ -157,7 +153,7 @@ onBeforeUnmount(() => {
                 ></canvas>
             </div>
 
-            <SharedSignature class="hero-signature invisible absolute top-1/2 left-1/2 w-[min(88vw,58rem)] -translate-x-1/2 -translate-y-[42%] -rotate-3 text-accent calm:hidden" />
+            <SharedSignature class="hero-signature invisible absolute top-2/3 left-1/2 w-[min(94vw,142svh)] -translate-1/2 -rotate-6 stroke-4 text-accent lg:top-3/4 lg:-rotate-3 lg:stroke-0 calm:hidden" />
 
             <div class="hero-intro pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-4 lg:p-6">
                 <h1 class="sr-only">

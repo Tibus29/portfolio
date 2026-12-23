@@ -83,7 +83,8 @@ void main() {
     float faceLine = contour(level, .55) * body * smoothstep(0., .012, fwidth(level));
     float edge = (1. - smoothstep(0., 1.6, abs(photo.a - .5) / max(fwidth(photo.a), 1e-4))) * inside;
     vec3 back = mix(uInk, mix(uInk, uAccent, .28), groundLine * (1. - body));
-    back = mix(mix(back, uInk * .72, body), uAccent, max(faceLine, edge));
+    // La signature s'écrit dans la même couleur : les courbes pâlissent pour qu'elle reste lisible par-dessus
+    back = mix(mix(back, uInk * .72, body), mix(uAccent, uInk, .6 * uFade), max(faceLine, edge));
 
     vec2 w = p + .075 * (vec2(noise(p * 3.2 + uTime * .22), noise(p * 3.2 + 17. - uTime * .18)) - .5);
     float field = 0.;
