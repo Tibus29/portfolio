@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
                     sizes="(min-width: 1024px) 60vw, 130vw"
                     width="1300"
                     height="1300"
-                    alt="Portrait de Thélio Bleuzen, de face, en tee-shirt noir"
+                    alt="Portrait de Thélio Bleuzen, de face, en tee-shirt blanc"
                     fetchpriority="high"
                 >
                 <canvas
